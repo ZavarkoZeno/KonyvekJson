@@ -29,9 +29,7 @@ namespace Konyvek
         private void Load()
         {
             string konyvekstring = File.ReadAllText("konyvek.json");
-
             konyvek = JsonSerializer.Deserialize<List<Konyv>>(konyvekstring);
-
             dataGrid.ItemsSource = konyvek;
 
         }
@@ -48,7 +46,7 @@ namespace Konyvek
                 elkeszult: (bool)elkeszult.IsChecked
             );
             konyvek.Add(uj);
-            dataGrid.Items.Refresh();
+            kiiras();
         }
 
         private void kiiras()
@@ -61,6 +59,39 @@ namespace Konyvek
             };
             string fajl = JsonSerializer.Serialize(konyvek);
             File.WriteAllText("konyvek.json", fajl);
+        }
+
+        private void modositas(object sender, RoutedEventArgs e)
+        {
+            if(dataGrid.SelectedItem is Konyv selectedKonyv)
+            {
+                var k = dataGrid.SelectedItem as Konyv;
+
+                selectedKonyv.cim = cim.Text;
+                selectedKonyv.szerzok = new List<string>(szerzok.Text.Split(','));
+                selectedKonyv.kiado = new Kiado(nev.Text, int.Parse(kiadas_ev.Text), orszag.Text);
+                selectedKonyv.oldalszam = int.Parse(oldalszam.Text);
+                selectedKonyv.kategoriak = new List<string>(kategoriak.Text.Split(','));
+                selectedKonyv.ar = int.Parse(ar.Text);
+                selectedKonyv.elkeszult = (bool)elkeszult.IsChecked;
+                kiiras();
+            }
+        }
+
+        private void Kivalasztas(object sender, SelectionChangedEventArgs e)
+        {
+            if(dataGrid.SelectedItem is Konyv selectedKonyv)
+            {
+                cim.Text = selectedKonyv.cim;
+                szerzok.Text = string.Join(",", selectedKonyv.szerzok);
+                nev.Text = selectedKonyv.kiado.nev;
+                kiadas_ev.Text = selectedKonyv.kiado.kiadas_ev.ToString();
+                orszag.Text = selectedKonyv.kiado.orszag;
+                oldalszam.Text = selectedKonyv.oldalszam.ToString();
+                kategoriak.Text = string.Join(",", selectedKonyv.kategoriak);
+                ar.Text = selectedKonyv.ar.ToString();
+                elkeszult.IsChecked = selectedKonyv.elkeszult;
+            }
         }
     }
 }
