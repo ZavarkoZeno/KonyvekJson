@@ -43,6 +43,7 @@
             <CheckBox x:Name="elkeszult" Margin="5"/>
             <Button Content="Hozzáadás" Click="hozzaadas" Margin="5"/>
             <Button Content="Módosítás" Click="modositas" Margin="5"/>
+            <Button Content="Törlés" Click="torles" Margin="5"/>
         </StackPanel>
     </Grid>
 </Window>

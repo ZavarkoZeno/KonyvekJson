@@ -93,5 +93,14 @@ namespace Konyvek
                 elkeszult.IsChecked = selectedKonyv.elkeszult;
             }
         }
+
+        private void torles(object sender, RoutedEventArgs e)
+        {
+            if(dataGrid.SelectedItem is Konyv selectedKonyv)
+            {
+                konyvek.Remove(selectedKonyv);
+                kiiras();
+            }
+        }
     }
 }
