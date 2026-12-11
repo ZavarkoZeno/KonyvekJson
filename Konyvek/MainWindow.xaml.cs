@@ -1,5 +1,6 @@
 ﻿using System.IO;
 using System.Text;
+using System.Text.Encodings.Web;
 using System.Text.Json;
 using System.Windows;
 using System.Windows.Controls;
@@ -33,6 +34,33 @@ namespace Konyvek
 
             dataGrid.ItemsSource = konyvek;
 
+        }
+
+        private void hozzaadas(object sender, RoutedEventArgs e)
+        {
+            Konyv uj = new Konyv(
+                cim: cim.Text,
+                szerzok: new List<string>(szerzok.Text.Split(',')),
+                kiado: new Kiado(nev.Text, int.Parse(kiadas_ev.Text), orszag.Text),
+                oldalszam: int.Parse(oldalszam.Text),
+                kategoriak: new List<string>(kategoriak.Text.Split(',')),
+                ar: int.Parse(ar.Text),
+                elkeszult: (bool)elkeszult.IsChecked
+            );
+            konyvek.Add(uj);
+            dataGrid.Items.Refresh();
+        }
+
+        private void kiiras()
+        {
+            dataGrid.Items.Refresh();
+            var options = new JsonSerializerOptions
+            {
+                WriteIndented = true,
+                Encoder = JavaScriptEncoder.UnsafeRelaxedJsonEscaping
+            };
+            string fajl = JsonSerializer.Serialize(konyvek);
+            File.WriteAllText("konyvek.json", fajl);
         }
     }
 }

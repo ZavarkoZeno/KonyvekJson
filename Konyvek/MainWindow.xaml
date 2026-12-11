@@ -6,7 +6,7 @@
         xmlns:local="clr-namespace:Konyvek"
         mc:Ignorable="d"
         Title="MainWindow" Height="450" Width="800">
-    <Grid Margin="0,0,0,-135">
+    <Grid Margin="0,0,0,-148">
         <Grid.ColumnDefinitions>
             <ColumnDefinition Width="200" />
             <ColumnDefinition Width="*" />
@@ -30,7 +30,7 @@
             <Label Content="Név:"/>
             <TextBox x:Name="nev" Margin="5"/>
             <Label Content="Kiadás éve:"/>
-            <TextBox x:Name="kiadasEve" Margin="5"/>
+            <TextBox x:Name="kiadas_ev" Margin="5"/>
             <Label Content="Ország:"/>
             <TextBox x:Name="orszag" Margin="5"/>
             <Label Content="Oldalszám:"/>
@@ -41,6 +41,7 @@
             <TextBox x:Name="ar" Margin="5"/>
             <Label Content="Elkészült:"/>
             <CheckBox x:Name="elkeszult" Margin="5"/>
+            <Button Content="Hozzáadás" Click="hozzaadas" Margin="5"/>
         </StackPanel>
     </Grid>
 </Window>
