@@ -6,14 +6,41 @@
         xmlns:local="clr-namespace:Konyvek"
         mc:Ignorable="d"
         Title="MainWindow" Height="450" Width="800">
-    <Grid>
+    <Grid Margin="0,0,0,-135">
         <Grid.ColumnDefinitions>
             <ColumnDefinition Width="200" />
             <ColumnDefinition Width="*" />
         </Grid.ColumnDefinitions>
-        <DataGrid Grid.Column="1" />
-        <StackPanel Grid.Column="0">
-            
+        <DataGrid x:Name="dataGrid" Grid.Column="1" AutoGenerateColumns="False" IsReadOnly="True" Margin="5">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="Cím" Binding="{Binding cim}" />
+                <DataGridTextColumn Header="Szerzők" Binding="{Binding SzerzokMegjelenitese}" />
+                <DataGridTextColumn Header="Kiadó" Binding="{Binding kiado.nev}" />
+                <DataGridTextColumn Header="Kategóriák" Binding="{Binding KategoriakMegjelenitese}" />
+                <DataGridTextColumn Header="Oldalszám" Binding="{Binding oldalszam}" />
+                <DataGridTextColumn Header="Ár" Binding="{Binding ar}" />
+                <DataGridCheckBoxColumn Header="Elkészült" Binding="{Binding elkeszult}" />
+            </DataGrid.Columns>
+        </DataGrid>
+        <StackPanel Grid.Column="0" Margin="0,0,0,1">
+            <Label Content="Cím:"/>
+            <TextBox x:Name="cim" Margin="5"/>
+            <Label Content="Szerzők:"/>
+            <TextBox x:Name="szerzok" Margin="5"/>
+            <Label Content="Név:"/>
+            <TextBox x:Name="nev" Margin="5"/>
+            <Label Content="Kiadás éve:"/>
+            <TextBox x:Name="kiadasEve" Margin="5"/>
+            <Label Content="Ország:"/>
+            <TextBox x:Name="orszag" Margin="5"/>
+            <Label Content="Oldalszám:"/>
+            <TextBox x:Name="oldalszam" Margin="5"/>
+            <Label Content="Kategóriák:"/>
+            <TextBox x:Name="kategoriak" Margin="5"/>
+            <Label Content="Ár:"/>
+            <TextBox x:Name="ar" Margin="5"/>
+            <Label Content="Elkészült:"/>
+            <CheckBox x:Name="elkeszult" Margin="5"/>
         </StackPanel>
     </Grid>
 </Window>

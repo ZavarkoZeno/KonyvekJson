@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Text;
+using System.Text.Json.Serialization;
 
 namespace Konyvek
 {
@@ -25,21 +26,27 @@ namespace Konyvek
 
     internal class Konyv
     {
-        public string cím { get; set; }
-        public string szerzo { get; set; }
+        public string cim { get; set; }
+        public List<string> szerzok { get; set; }
         public Kiado kiado { get; set; }
         public int oldalszam { get; set; }
-        public string kategoria { get; set; }
+        public List<string> kategoriak { get; set; }
         public int ar { get; set; }
         public bool elkeszult { get; set; }
 
-        public Konyv(string cím, string szerzo, Kiado kiado, int oldalszam, string kategoria, int ar, bool elkeszult)
+        [JsonIgnore]
+        public string SzerzokMegjelenitese => string.Join(", ", szerzok);
+
+        [JsonIgnore]
+        public string KategoriakMegjelenitese => string.Join(", ", kategoriak);
+
+        public Konyv(string cim, List<string> szerzok, Kiado kiado, int oldalszam, List<string> kategoriak, int ar, bool elkeszult)
         {
-            this.cím = cím;
-            this.szerzo = szerzo;
+            this.cim = cim;
+            this.szerzok = szerzok;
             this.kiado = kiado;
             this.oldalszam = oldalszam;
-            this.kategoria = kategoria;
+            this.kategoriak = kategoriak;
             this.ar = ar;
             this.elkeszult = elkeszult;
         }
